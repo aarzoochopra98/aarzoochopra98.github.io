@@ -28,7 +28,9 @@ a{text-decoration:none;color:inherit}
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0d9488 100%);color:#fff;text-align:center;padding:120px 20px 80px;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;opacity:.04;background-image:radial-gradient(circle at 25% 25%,#fff 1px,transparent 1px);background-size:50px 50px}
 .hero-content{position:relative;z-index:1;max-width:700px}
-.avatar{width:140px;height:140px;border-radius:50%;margin:0 auto 32px;background:linear-gradient(135deg,#0d9488,#14b8a6);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;color:#fff;box-shadow:0 8px 32px rgba(13,148,136,.4)}
+.avatar{width:140px;height:140px;border-radius:50%;margin:0 auto 24px;background:linear-gradient(135deg,#0d9488,#14b8a6);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;color:#fff;box-shadow:0 8px 32px rgba(13,148,136,.4)}
+.oto-badge{display:inline-block;padding:8px 20px;border-radius:30px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);color:#34d399;font-size:14px;font-weight:600;margin-bottom:20px;animation:pulse-glow 2s ease-in-out infinite}
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 8px rgba(16,185,129,.2)}50%{box-shadow:0 0 20px rgba(16,185,129,.45)}}
 .hero h1{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-1px}
 .hero .subtitle{font-size:18px;color:#94a3b8;margin:12px 0 8px;font-weight:300;letter-spacing:3px;text-transform:uppercase}
 .hero .tagline{font-size:15px;color:#cbd5e1;line-height:1.7;margin:20px auto 36px;max-width:560}
@@ -38,8 +40,6 @@ a{text-decoration:none;color:inherit}
 .btn-primary:hover{background:#0f766e;transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,148,136,.35)}
 .btn-outline{background:transparent;border:2px solid rgba(255,255,255,.3);color:#fff}
 .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
-.oto-badge{display:inline-block;padding:8px 20px;border-radius:30px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.4);color:#34d399;font-size:14px;font-weight:600;margin-bottom:20px;animation:pulse-glow 2s ease-in-out infinite}
-@keyframes pulse-glow{0%,100%{box-shadow:0 0 8px rgba(16,185,129,.2)}50%{box-shadow:0 0 20px rgba(16,185,129,.45)}}
 
 /* SECTIONS */
 .section{padding:100px 20px}
