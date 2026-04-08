@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarzoo Chopra | Solution Consultant</title>
+<meta name="description" content="Aarzoo Chopra – Solution Consultant specializing in Enterprise Solution Design, Technical & Functional Consulting, and Digital Transformation.">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#1a1a2e;background:#fafafa;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;transition:all .3s;padding:0 24px}
+.nav.scrolled{background:rgba(255,255,255,.96);backdrop-filter:blur(12px);box-shadow:0 2px 24px rgba(0,0,0,.08)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:24px;color:#0d9488;letter-spacing:-1px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:#fff;transition:color .2s;padding-bottom:4px;border-bottom:2px solid transparent}
+.nav.scrolled .nav-links a{color:#555}
+.nav-links a:hover,.nav-links a.active{color:#0d9488;border-bottom-color:#0d9488}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;transition:all .3s}
+.nav.scrolled .hamburger span{background:#333}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 50%,#0d9488 100%);color:#fff;text-align:center;padding:120px 20px 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;opacity:.04;background-image:radial-gradient(circle at 25% 25%,#fff 1px,transparent 1px);background-size:50px 50px}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.avatar{width:140px;height:140px;border-radius:50%;margin:0 auto 32px;background:linear-gradient(135deg,#0d9488,#14b8a6);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:700;color:#fff;box-shadow:0 8px 32px rgba(13,148,136,.4)}
+.hero h1{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-1px}
+.hero .subtitle{font-size:18px;color:#94a3b8;margin:12px 0 8px;font-weight:300;letter-spacing:3px;text-transform:uppercase}
+.hero .tagline{font-size:15px;color:#cbd5e1;line-height:1.7;margin:20px auto 36px;max-width:560}
+.btn-group{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 30px;border-radius:30px;font-weight:600;font-size:14px;cursor:pointer;transition:all .25s;border:none}
+.btn-primary{background:#0d9488;color:#fff}
+.btn-primary:hover{background:#0f766e;transform:translateY(-2px);box-shadow:0 6px 20px rgba(13,148,136,.35)}
+.btn-outline{background:transparent;border:2px solid rgba(255,255,255,.3);color:#fff}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+
+/* SECTIONS */
+.section{padding:100px 20px}
+.section-gray{background:#f1f5f9}
+.section-dark{background:linear-gradient(135deg,#0f172a,#1e3a5f);color:#fff}
+.container{max-width:1000px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:48px}
+.section-title h2{font-size:clamp(26px,4vw,34px);font-weight:800}
+.section-title.light h2{color:#fff}
+.section-title .bar{width:60px;height:4px;background:#0d9488;border-radius:2px;margin:12px auto 0}
+
+/* ABOUT */
+.about-text{font-size:17px;line-height:1.9;color:#475569;max-width:800px;margin:0 auto;text-align:center}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;margin-top:48px}
+.stat-card{text-align:center;padding:28px 16px;border-radius:16px;background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.05);transition:transform .2s}
+.stat-card:hover{transform:translateY(-4px)}
+.stat-num{font-size:32px;font-weight:800;color:#0d9488}
+.stat-label{font-size:13px;color:#94a3b8;margin-top:6px;font-weight:500}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#0d9488,#94a3b8)}
+.tl-item{position:relative;margin-bottom:40px}
+.tl-dot{position:absolute;left:-32px;top:4px;width:16px;height:16px;border-radius:50%;background:#0d9488;border:3px solid #f1f5f9}
+.tl-card{background:#fff;border-radius:16px;padding:28px 32px;box-shadow:0 4px 20px rgba(0,0,0,.05);transition:transform .2s}
+.tl-card:hover{transform:translateY(-3px)}
+.tl-header{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px}
+.tl-title{font-size:20px;font-weight:700;color:#1a1a2e}
+.tl-company{font-size:15px;color:#0d9488;font-weight:600;margin-top:4px}
+.tl-sub{font-size:13px;color:#94a3b8;font-style:italic;margin-top:2px}
+.tl-period{font-size:13px;color:#94a3b8;font-weight:500;white-space:nowrap;background:#f8fafc;padding:4px 14px;border-radius:20px}
+.tl-card ul{margin:16px 0 0;padding-left:18px;color:#64748b;font-size:14px;line-height:1.8}
+.tl-card li{margin-bottom:6px}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.skill-card{background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.05);border-top:3px solid #0d9488;transition:transform .2s}
+.skill-card:hover{transform:translateY(-4px)}
+.skill-card h4{margin:0 0 16px;font-size:16px;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12px;padding:5px 13px;border-radius:20px;background:#f0fdfa;color:#0d9488;font-weight:500}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.edu-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 20px rgba(0,0,0,.05);text-align:center;transition:transform .2s}
+.edu-card:hover{transform:translateY(-4px)}
+.edu-icon{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#0d9488,#14b8a6);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.edu-card h3{font-size:18px;font-weight:700}
+.edu-card .school{font-size:14px;color:#0d9488;font-weight:600;margin:8px 0 4px}
+.edu-card .meta{font-size:13px;color:#94a3b8}
+
+.sub-title{text-align:center;margin:56px 0 24px;font-size:22px;font-weight:700}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cert-card{background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 2px 10px rgba(0,0,0,.04);display:flex;align-items:center;gap:12px}
+.cert-card .icon{font-size:20px;flex-shrink:0}
+.cert-card .text{font-size:13px;color:#475569;line-height:1.5}
+
+.lead-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.lead-tag{font-size:13px;padding:8px 16px;border-radius:20px;background:#fff;color:#475569;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+
+/* CONTACT */
+.contact-text{color:#94a3b8;font-size:16px;max-width:500px;margin:0 auto 40px;line-height:1.7;text-align:center}
+.contact-cards{display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+.contact-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:24px 32px;min-width:200px;text-align:center;transition:all .25s}
+.contact-card:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.contact-card .c-icon{font-size:28px;margin-bottom:8px}
+.contact-card .c-label{font-size:12px;color:#94a3b8;margin-bottom:4px}
+.contact-card .c-value{font-size:14px;font-weight:600;color:#fff}
+.lang-tags{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.lang-tag{font-size:12px;padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.2);color:#cbd5e1}
+
+/* FOOTER */
+footer{background:#0a0f1a;color:#64748b;text-align:center;padding:24px 20px;font-size:13px}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 24px;gap:0;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+  .nav-links.open{display:flex}
+  .nav-links a{color:#333!important;padding:12px 0;border-bottom:1px solid #f1f5f9!important}
+  .nav-links a:last-child{border-bottom:none!important}
+  .hamburger{display:flex}
+  .tl-card{padding:20px}
+  .hero{padding:100px 20px 60px}
+  .section{padding:70px 16px}
+  .contact-card{min-width:160px;padding:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <span class="logo">AC</span>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="menuBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="avatar">AC</div>
+    <h1>Aarzoo Chopra</h1>
+    <p class="subtitle">Solution Consultant</p>
+    <p class="tagline">Enterprise Solution Design · Technical & Functional Consulting · Stakeholder Engagement · Digital Transformation</p>
+    <div class="btn-group">
+      <a href="mailto:aarzoochopra98@gmail.com" class="btn btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn btn-outline">View Experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-title"><h2>About Me</h2><div class="bar"></div></div>
+    <p class="about-text">Strategic Business & Solution Consulting professional with 4+ years of experience across enterprise pre-sales, digital transformation, and revenue enablement. Proven expertise in end-to-end RFP responses, opportunity qualification, and designing value-based technology solutions aligned with business growth objectives.</p>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">4+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-card"><div class="stat-num">20+</div><div class="stat-label">Client Presentations</div></div>
+      <div class="stat-card"><div class="stat-num">10+</div><div class="stat-label">Projects Delivered</div></div>
+      <div class="stat-card"><div class="stat-num">15-20%</div><div class="stat-label">TAT Reduction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section section-gray" id="experience">
+  <div class="container">
+    <div class="section-title"><h2>Work Experience</h2><div class="bar"></div></div>
+    <div class="timeline">
+
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div><div class="tl-title">Solution Consultant</div><div class="tl-company">Kellton</div><div class="tl-sub">Pre-Sales Solution Consultant Intern (6 months prior)</div></div>
+            <span class="tl-period">2024 – Present</span>
+          </div>
+          <ul>
+            <li>Led enterprise pre-sales engagements across IT services and digital transformation solutions, managing end-to-end RFP/RFI responses and proposal strategy.</li>
+            <li>Conducted discovery workshops with stakeholders to gather requirements, translating them into scalable technology solutions.</li>
+            <li>Collaborated with engineering, delivery, and product teams to architect customized solutions aligned with client KPIs.</li>
+            <li>Delivered 20+ client presentations and solution walkthroughs, improving bid conversion rates.</li>
+            <li>Streamlined pre-sales workflows, reducing proposal turnaround time by 15–20%.</li>
+            <li>Contributed to pipeline growth and opportunity qualification, supporting revenue expansion.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div><div class="tl-title">Analyst Researcher</div><div class="tl-company">EdCIL, Ministry of Education</div></div>
+            <span class="tl-period">Jun – Aug 2023</span>
+          </div>
+          <ul>
+            <li>Led qualitative research across 30+ Government schools in Delhi on digital education effectiveness.</li>
+            <li>Analyzed 1,000+ data points using Excel and SPSS, benchmarking student engagement and learning outcomes.</li>
+            <li>Developed evidence-based recommendations supporting Ministry program evaluation and strategy planning.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div><div class="tl-title">Associate Business Analyst & QA</div><div class="tl-company">Copper Mobile</div></div>
+            <span class="tl-period">2021 – 2022</span>
+          </div>
+          <ul>
+            <li>Gathered and documented requirements for 10+ mobile and web application projects.</li>
+            <li>Supported Agile sprint planning using JIRA, improving delivery adherence by 18%.</li>
+            <li>Conducted manual testing and API validation, reducing post-deployment defects by 15%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item"><div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-header">
+            <div><div class="tl-title">Analyst</div><div class="tl-company">A.Paul Instruments</div></div>
+            <span class="tl-period">2020 – 2021</span>
+          </div>
+          <ul>
+            <li>Consolidated primary and secondary data to support operational decision-making and business planning.</li>
+            <li>Developed an RFID-based system using AVR technology during a software developer internship.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-title"><h2>Skills & Expertise</h2><div class="bar"></div></div>
+    <div class="skills-grid">
+      <div class="skill-card"><h4>📋 Project Management</h4><div class="tags"><span class="tag">Agile</span><span class="tag">Waterfall</span><span class="tag">Scrum</span><span class="tag">JIRA</span><span class="tag">MS Project</span><span class="tag">Gantt Tracking</span><span class="tag">PMO</span></div></div>
+      <div class="skill-card"><h4>📊 Analytics & Data</h4><div class="tags"><span class="tag">Excel (Advanced)</span><span class="tag">Power BI</span><span class="tag">Tableau</span><span class="tag">SQL</span><span class="tag">SPSS</span><span class="tag">Data Viz</span></div></div>
+      <div class="skill-card"><h4>💻 Technical</h4><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C/C++</span><span class="tag">Agile Frameworks</span><span class="tag">API Validation</span></div></div>
+      <div class="skill-card"><h4>🤝 Business & Strategy</h4><div class="tags"><span class="tag">Pre-Sales</span><span class="tag">RFP/RFI</span><span class="tag">Stakeholder Mgmt</span><span class="tag">Account Planning</span><span class="tag">Revenue Growth</span></div></div>
+      <div class="skill-card"><h4>🎨 Creative & Design</h4><div class="tags"><span class="tag">Canva</span><span class="tag">CorelDRAW</span><span class="tag">Adobe InDesign</span><span class="tag">Lightroom</span><span class="tag">Illustrator</span></div></div>
+      <div class="skill-card"><h4>🎯 Communication</h4><div class="tags"><span class="tag">Executive Presentations</span><span class="tag">Public Speaking</span><span class="tag">Conflict Resolution</span><span class="tag">Report Writing</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section section-gray" id="education">
+  <div class="container">
+    <div class="section-title"><h2>Education</h2><div class="bar"></div></div>
+    <div class="edu-grid">
+      <div class="edu-card"><div class="edu-icon">🎓</div><h3>MBA (HR & Marketing)</h3><p class="school">Delhi School of Management, DTU</p><p class="meta">2022 – 2024 · CGPA: 8.57</p></div>
+      <div class="edu-card"><div class="edu-icon">🎓</div><h3>B.Tech (ECE)</h3><p class="school">GGSIPU</p><p class="meta">2016 – 2020 · 81.9%</p></div>
+    </div>
+
+    <h3 class="sub-title">Certifications & Achievements</h3>
+    <div class="cert-grid">
+      <div class="cert-card"><span class="icon">📜</span><span class="text">HR Analytics using MS Excel – 2023</span></div>
+      <div class="cert-card"><span class="icon">📜</span><span class="text">Business Analysis Fundamentals – Udemy</span></div>
+      <div class="cert-card"><span class="icon">📜</span><span class="text">Getting Started with Business Analysis – Simplilearn</span></div>
+      <div class="cert-card"><span class="icon">📜</span><span class="text">C Programming – IIT Bombay Spoken Tutorial</span></div>
+      <div class="cert-card"><span class="icon">🏆</span><span class="text">Academic Excellence – 91.8% (XII), 10 CGPA (X)</span></div>
+      <div class="cert-card"><span class="icon">🏓</span><span class="text">Zonal Table Tennis Champion – 1st Position (3 times)</span></div>
+    </div>
+
+    <h3 class="sub-title">Leadership & Activities</h3>
+    <div class="lead-tags">
+      <span class="lead-tag">Core Team – Sporticus Club, DSM</span>
+      <span class="lead-tag">Core Team – Sanskriti Cultural Society</span>
+      <span class="lead-tag">Core Team – D-Matrix Dance Society</span>
+      <span class="lead-tag">Content Writer – Wordsworth Literary Club</span>
+      <span class="lead-tag">Event Manager – Ami-Tech Fest</span>
+      <span class="lead-tag">Sports Captain – ASET (2019–20)</span>
+      <span class="lead-tag">Sports Secretary – Ahlcon International</span>
+      <span class="lead-tag">Table Tennis Player (2010–2020)</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-dark" id="contact">
+  <div class="container">
+    <div class="section-title light"><h2>Get In Touch</h2><div class="bar"></div></div>
+    <p class="contact-text">I'm always open to discussing new opportunities, solution consulting engagements, or enterprise partnerships.</p>
+    <div class="contact-cards">
+      <a href="mailto:aarzoochopra98@gmail.com" class="contact-card"><div class="c-icon">📧</div><div class="c-label">Email</div><div class="c-value">aarzoochopra98@gmail.com</div></a>
+      <a href="tel:+919958616030" class="contact-card"><div class="c-icon">📱</div><div class="c-label">Phone</div><div class="c-value">+91 9958616030</div></a>
+      <a href="#" class="contact-card"><div class="c-icon">🌐</div><div class="c-label">LinkedIn</div><div class="c-value">LinkedIn Profile</div></a>
+    </div>
+    <div class="lang-tags">
+      <span class="lang-tag">English (Fluent)</span>
+      <span class="lang-tag">Hindi (Fluent)</span>
+      <span class="lang-tag">German (Elementary)</span>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Aarzoo Chopra. All rights reserved.</footer>
+
+<script>
+// Navbar scroll effect
+const nav = document.getElementById('navbar');
+const links = document.querySelectorAll('.nav-links a');
+const sectionEls = document.querySelectorAll('section[id]');
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+  let current = '';
+  sectionEls.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  links.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// Mobile menu
+menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// Scroll-reveal animation
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.stat-card,.tl-card,.skill-card,.edu-card,.cert-card,.contact-card').forEach(el => {
+  el.style.opacity = 0;
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
